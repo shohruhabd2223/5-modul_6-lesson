@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - Car Highway o'yini (Dars 6)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #f8fafc; overflow: hidden; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; box-sizing: border-box; text-align: center; overflow-y: auto; }
+
+        /* Custom UI Elements */
+        .code-container { background: #282c34; border-radius: 12px; padding: 1rem; padding-top: 3.5rem; width: 100%; text-align: left; position: relative; border: 1px solid #3e4451; }
+        .code-header { position: absolute; top: 0; left: 0; right: 0; padding: 10px 16px; background: #21252b; border-top-left-radius: 12px; border-top-right-radius: 12px; display: flex; justify-content: space-between; border-bottom: 1px solid #181a1f; }
+
+        /* Road Style matching Image 2 */
+        .pg-window-mock { width: 320px; height: 320px; background: #22c55e; border-radius: 16px; border: 6px solid #1e293b; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .road { position: absolute; left: 15%; width: 70%; height: 100%; background: #555555; border-left: 6px solid #f0f0f0; border-right: 6px solid #f0f0f0; }
+        .road-line { position: absolute; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #facc15; }
+
+        /* Professional Car Visuals (SVG Backgrounds) */
+        .car-red {
+            width: 40px; height: 75px;
+            position: absolute; bottom: 30px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Crect x='10' y='20' width='80' height='160' rx='15' fill='%23cc0000'/%3E%3Crect x='15' y='50' width='70' height='40' rx='5' fill='%23333'/%3E%3Crect x='15' y='110' width='70' height='50' rx='5' fill='%23333'/%3E%3Cpath d='M10 80 Q 0 80 0 90 L 0 110 Q 0 120 10 120' fill='%23facc15'/%3E%3Cpath d='M90 80 Q 100 80 100 90 L 100 110 Q 100 120 90 120' fill='%23facc15'/%3E%3Crect x='20' y='25' width='25' height='10' rx='2' fill='%23ff6666'/%3E%3Crect x='55' y='25' width='25' height='10' rx='2' fill='%23ff6666'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+        }
+
+        .car-police {
+            width: 40px; height: 80px;
+            position: absolute; top: 40px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Crect x='10' y='20' width='80' height='160' rx='12' fill='%231a1a1a'/%3E%3Crect x='10' y='70' width='80' height='60' fill='white'/%3E%3Crect x='10' y='95' width='80' height='10' fill='%23cc0000'/%3E%3Crect x='10' y='105' width='80' height='10' fill='%230000cc'/%3E%3Ctext x='50' y='55' font-family='sans-serif' font-weight='bold' font-size='12' text-anchor='middle' fill='white' transform='rotate(180, 50, 55)'%3EPOLICE%3C/text%3E%3Ctext x='50' y='165' font-family='sans-serif' font-weight='bold' font-size='12' text-anchor='middle' fill='white'%3EPOLICE%3C/text%3E%3Crect x='20' y='75' width='60' height='45' rx='5' fill='%23333'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+        }
+
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .key-hint { background: #1e293b; color: #00D1D1; padding: 4px 10px; border-radius: 6px; font-weight: bold; border-bottom: 3px solid #000; }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <div class="pdp-logo-fixed">
+        <div class="pdp-logo-circle"><i class="fas fa-code text-pdp-dark text-xl"></i></div>
+        <div class="flex flex-col line-none leading-none"><span class="text-pdp-dark font-black text-xl">PDP</span><span class="text-pdp-cyan font-bold text-sm">Junior</span></div>
+    </div>
+
+    <header class="h-[80px] w-full flex items-center justify-end px-12 bg-white shrink-0 border-b">
+        <div class="flex gap-4 items-center">
+            <button id="btn-prev" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:text-pdp-cyan flex items-center justify-center transition-all"><i class="fas fa-chevron-left"></i></button>
+            <span id="slide-counter" class="text-sm font-bold text-gray-400 min-w-[70px] text-center font-mono">1 / 18</span>
+            <button id="btn-next" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-md flex items-center justify-center hover:bg-[#00b8b8] transition-all"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </header>
+
+    <main class="slider-window" id="touchArea">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- Slide 1: Title -->
+            <div class="slide bg-white">
+                <div class="p-12 rounded-[3rem] border-t-8 border-pdp-cyan shadow-xl text-center">
+                    <span class="px-6 py-2 bg-pdp-dark text-white rounded-full text-sm font-bold mb-6 inline-block">Dars 6</span>
+                    <h1 class="text-6xl font-black text-pdp-dark mb-4">Car Highway</h1>
+                    <h2 class="text-4xl font-bold text-pdp-cyan">o'yini</h2>
+                </div>
+            </div>
+
+            <!-- Slide 2: Interactive Visual Preview (Image 1 Style) -->
+            <div class="slide bg-slate-50">
+                <h3 class="text-2xl font-bold text-gray-500 mb-6">O'yin Visual Ko'rinishi</h3>
+                <div class="pg-window-mock" id="game-window">
+                    <div class="road">
+                        <div class="road-line"></div>
+                        <div class="car-red" id="player-car" style="left: 15%;"></div>
+                        <div class="car-police" style="right: 15%;"></div>
+                    </div>
+                </div>
+                <div class="mt-8 flex gap-6">
+                    <div class="flex flex-col items-center">
+                        <span class="key-hint mb-2">S</span>
+                        <span class="text-xs font-bold text-gray-400">CHAPGA</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="key-hint mb-2">D</span>
+                        <span class="text-xs font-bold text-gray-400">O'NGGA</span>
+                    </div>
+                </div>
+                <p class="mt-6 text-gray-400 text-sm italic">Klaviaturadan S va D tugmalarini bosib ko'ring!</p>
+            </div>
+
+            <!-- Slide 3: Window Sizes -->
+            <div class="slide bg-white">
+                <div class="relative">
+                    <div class="w-[350px] h-[350px] bg-green-500 rounded-2xl border-4 border-slate-700 flex items-center justify-center shadow-lg">
+                        <span class="text-white text-4xl font-black">800 x 800</span>
+                    </div>
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-700 text-white px-4 py-1 rounded">800 (width)</div>
+                    <div class="absolute top-1/2 -left-16 -translate-y-1/2 bg-slate-700 text-white px-4 py-1 rounded rotate-90">800 (height)</div>
+                </div>
+                <h2 class="mt-12 text-3xl font-black text-pdp-dark">1. Oyna o'lchamini belgilash</h2>
+            </div>
+
+            <!-- Slide 4: Professional Road (Image 2 Style) -->
+            <div class="slide bg-slate-50">
+                <div class="pg-window-mock">
+                    <div class="road">
+                        <div class="road-line"></div>
+                    </div>
+                </div>
+                <h2 class="mt-8 text-3xl font-black">2. Yo'lni chizish</h2>
+                <p class="text-gray-500 max-w-md">Yo'l aniq va professional ko'rinishda bo'lishi muhim.</p>
+            </div>
+
+            <!-- Slide 5: Road Step 2 (Player) -->
+            <div class="slide bg-white">
+                <div class="pg-window-mock">
+                    <div class="road">
+                        <div class="road-line"></div>
+                        <div class="car-red" style="left: 15%;"></div>
+                    </div>
+                </div>
+                <h2 class="mt-8 text-3xl font-black">3. Player mashinasini qo'shish</h2>
+            </div>
+
+            <!-- Slide 6: Independent Work 1 -->
+            <div class="slide bg-pdp-dark text-white">
+                <div class="p-12 border-4 border-orange-500 rounded-3xl">
+                    <h2 class="text-4xl font-black text-orange-500 mb-6">Mustaqil ish</h2>
+                    <p class="text-2xl mb-4">Mashinani harakatlantirish kodini mustaqil yozishga harakat qiling.</p>
+                    <div class="bg-orange-500/10 p-4 rounded-xl border border-orange-500/30">
+                        <p class="text-orange-400 italic">Eslatma: Bu avvalgi harakatlardan biroz farq qiladi!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Road Dimensions Code (with Police Visual - Image 3 Style) -->
+            <div class="slide bg-slate-900 text-white">
+                <div class="flex gap-10 items-center max-w-6xl w-full">
+                    <div class="code-container flex-1">
+                        <div class="code-header">
+                            <span class="text-xs text-gray-500 font-mono">setup.py</span>
+                        </div>
+                        <pre><code class="language-python"># Yo'l o'lchami
+road_width = int(window_width / 1.6)
+
+# Yo'lning o'ng va chap chiziqlari
+right_line = window_width / 2 + road_width / 4
+left_line = window_width / 2 - road_width / 4
+
+# Police mashinasini sozlash
+police = pygame.image.load("police_car.png")
+police_rect = police.get_rect()</code></pre>
+                    </div>
+                    <div class="pg-window-mock shrink-0">
+                        <div class="road">
+                            <div class="road-line"></div>
+                            <div class="car-police" style="right: 15%; top: 40px;"></div>
+                            <div class="car-red" style="left: 15%; bottom: 40px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Car Coordinates -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-2xl font-bold mb-6">car koordinatalari</h2>
+                <div class="code-container max-w-3xl">
+                    <pre><code class="language-python">car = pygame.image.load("player_car.png")
+car = pygame.transform.scale(car, (240, 250))
+car_rect = car.get_rect()
+
+car_rect.center = (left_line, 650)</code></pre>
+                </div>
+            </div>
+
+            <!-- Slide 9: Now we can move -->
+            <div class="slide bg-white">
+                <div class="text-pdp-dark font-black text-5xl">
+                    Endi carni harakatlantirsak <br> bo'ladi <span class="text-pdp-cyan">></span>
+                </div>
+            </div>
+
+            <!-- Slide 10: Right Movement Code -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-2xl font-bold mb-6 text-pdp-cyan">O'ngga harakatlantirish</h2>
+                <div class="code-container max-w-3xl">
+                    <pre><code class="language-python">elif event.type == pygame.KEYDOWN:
+    if event.key == pygame.K_RIGHT:
+        # Mashinani o'ng qatorga ko'chirish
+        car_rect = car_rect.move([int(road_width / 2), 0])</code></pre>
+                </div>
+            </div>
+
+            <!-- Slide 11: Movement Result (Link removed) -->
+            <div class="slide bg-white">
+                <div class="pg-window-mock mb-8">
+                    <div class="road">
+                        <div class="road-line"></div>
+                        <div class="car-red" style="right: 15%;"></div>
+                    </div>
+                </div>
+                <h2 class="text-3xl font-black text-green-500">Mashina o'ngga ko'chdi!</h2>
+            </div>
+
+            <!-- Slide 12: Independent Work 2 -->
+            <div class="slide bg-pdp-dark text-white">
+                <div class="p-12 border-4 border-pdp-cyan rounded-3xl">
+                    <h2 class="text-4xl font-black text-pdp-cyan mb-6">Mustaqil ish</h2>
+                    <p class="text-2xl">Mashina o'ngga harakatlandi, endi siz uni <span class="text-yellow-400 underline">chapga</span> harakatlantiring.</p>
+                </div>
+            </div>
+
+            <!-- Slide 13: Homework Title -->
+            <div class="slide bg-pdp-dark text-white">
+                <h1 class="text-8xl font-black tracking-tighter italic">HOMEWORK</h1>
+                <div class="w-32 h-2 bg-pdp-cyan mt-4"></div>
+            </div>
+
+            <!-- Slide 14: HW 1 -->
+            <div class="slide bg-white">
+                <div class="max-w-3xl text-left bg-red-50 p-10 rounded-3xl border-l-8 border-red-500 shadow-lg">
+                    <span class="text-5xl font-black text-red-500 block mb-4">1</span>
+                    <h2 class="text-3xl font-bold text-pdp-dark mb-4">Chegara bering!</h2>
+                    <p class="text-xl text-gray-600 italic">Mashina yo'l chegarasidan chiqib ketyapti, chegarani tekshirish kodini qo'shing!</p>
+                </div>
+            </div>
+
+            <!-- Slide 15: HW 2 -->
+            <div class="slide bg-white">
+                <div class="max-w-3xl text-left bg-blue-50 p-10 rounded-3xl border-l-8 border-blue-500 shadow-lg">
+                    <span class="text-5xl font-black text-blue-500 block mb-4">2</span>
+                    <h2 class="text-3xl font-bold text-pdp-dark mb-4">To'qnashuv (Collision)</h2>
+                    <p class="text-xl text-gray-600">Mashina qarama-qarshi mashinaga tegib ketsa, oyna yopilib o'yin tugasin.</p>
+                </div>
+            </div>
+
+            <!-- Slide 16: Search Assets (Specific Google Link added) -->
+            <div class="slide bg-slate-100">
+                <h2 class="text-2xl font-bold mb-8">Mashina rasmlarini topish</h2>
+                <div class="bg-white p-8 rounded-3xl shadow-xl border w-full max-w-4xl">
+                    <div class="flex items-center gap-4 border-b-2 border-slate-100 pb-6 mb-6">
+                        <i class="fab fa-google text-4xl text-blue-500"></i>
+                        <span class="text-xl font-mono text-slate-400">"car top view game png"</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-6 mb-8">
+                        <div class="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center text-5xl hover:scale-110 transition">🏎️</div>
+                        <div class="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center text-5xl hover:scale-110 transition">🚗</div>
+                        <div class="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center text-5xl hover:scale-110 transition">🚔</div>
+                        <div class="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center text-5xl hover:scale-110 transition">🚕</div>
+                        <div class="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center text-5xl hover:scale-110 transition">🏎️</div>
+                    </div>
+                    <a href="https://www.google.com/search?q=top%20view%20car%20game%20png&udm=2&rlz=1C1GCEB_enUZ1002UZ1002&hl=en&sa=X&ved=0CB0QtI8BKABqFwoTCNDK8ofj5IcDFQAAAAAdAAAAABAa&biw=1920&bih=919&dpr=1" target="_blank" class="block w-full bg-pdp-cyan text-white py-4 rounded-xl font-bold hover:bg-[#00b8b8] transition shadow-lg">
+                        RASMLARNI KO'RISH UCHUN LINKKA KIRING
+                    </a>
+                </div>
+            </div>
+
+            <!-- Slide 17: Final Task -->
+            <div class="slide bg-white">
+                <div class="max-w-3xl text-left border-l-8 border-pdp-cyan p-8 bg-slate-50 rounded-r-3xl">
+                    <h2 class="text-4xl font-black mb-6">Amaliy topshiriq</h2>
+                    <ul class="space-y-4 text-xl font-medium text-gray-700">
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-pdp-cyan mt-1"></i> <span>O'zingiz xohlagan mashina rasmlarini tanlang.</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check-circle text-pdp-cyan mt-1"></i> <span>Darsda qilgan player_car va police_car rasmlarini o'zgartiring.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 18: Ending -->
+            <div class="slide bg-pdp-dark text-white">
+                <h2 class="text-5xl font-black mb-6">Mavzu shulardan iborat edi</h2>
+                <p class="text-2xl text-pdp-cyan font-bold italic">Savollar?</p>
+                <button id="btn-restart" class="mt-12 border-2 border-pdp-cyan text-pdp-cyan px-10 py-3 rounded-full font-bold hover:bg-pdp-cyan hover:text-white transition-all uppercase tracking-widest">Boshiga qaytish</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        (() => {
+            hljs.highlightAll();
+
+            let currentSlide = 0;
+            const wrapper = document.getElementById('slidesWrapper');
+            const counter = document.getElementById('slide-counter');
+            const total = document.querySelectorAll('.slide').length;
+
+            function update() {
+                wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+                counter.innerText = `${currentSlide + 1} / ${total}`;
+            }
+
+            function nextSlide() { if(currentSlide < total - 1) { currentSlide++; update(); } }
+            function prevSlide() { if(currentSlide > 0) { currentSlide--; update(); } }
+
+            document.getElementById('btn-next').addEventListener('click', nextSlide);
+            document.getElementById('btn-prev').addEventListener('click', prevSlide);
+            document.getElementById('btn-restart').addEventListener('click', () => { currentSlide = 0; update(); });
+
+            // Interaktiv Harakat (Slide 2)
+            const playerCar = document.getElementById('player-car');
+            document.addEventListener('keydown', (e) => {
+                const key = e.key.toLowerCase();
+
+                // Slide navigation
+                if(e.key === 'ArrowRight') nextSlide();
+                if(e.key === 'ArrowLeft') prevSlide();
+
+                // Interactive car movement (S - Left, D - Right)
+                if (currentSlide === 1) { // Faqat 2-betda
+                    if (key === 's' || e.key === 'ArrowLeft') {
+                        playerCar.style.left = '15%';
+                        playerCar.style.right = 'auto';
+                    } else if (key === 'd' || e.key === 'ArrowRight') {
+                        playerCar.style.left = 'auto';
+                        playerCar.style.right = '15%';
+                    }
+                }
+            });
+
+            // Swipe Logic
+            let startX = 0;
+            document.getElementById('touchArea').addEventListener('touchstart', e => startX = e.touches[0].clientX);
+            document.getElementById('touchArea').addEventListener('touchend', e => {
+                let diff = startX - e.changedTouches[0].clientX;
+                if(Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+            });
+
+            update();
+        })();
+    </script>
+</body>
+</html>
